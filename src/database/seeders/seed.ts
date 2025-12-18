@@ -27,7 +27,7 @@ async function seed(){
 
         console.log('Creating waiters...');
         const waiterData = [
-            {usernname: 'waiter1', firstName: 'Shyam', lastName: 'Kumar', email: 'shyam@qsr.com'},
+            {username: 'waiter1', firstName: 'Shyam', lastName: 'Kumar', email: 'shyam@qsr.com'},
             {username: 'waiter2', firstName: 'Anish', lastName: 'Kumar', email: 'anish@qsr.com'},
             {username: 'waiter3', firstName: 'Abhi', lastName: 'Varma', email: 'abhi@qsr.com'},
         ];
@@ -153,11 +153,11 @@ async function seed(){
     console.log('Summary:');
     console.log('3 floors');
     console.log('24 tables');
-    console.log('5 waiters');
+    console.log('3 waiters');
     console.log('5 categories');
     console.log('15 menu items');
     console.log('5 sample orders');
-    console.log('Test credentials: waiter1-waiter5 / password123\n');
+    console.log('Test credentials: waiter1-waiter3 / password123\n');
 
     process.exit(0);
     } catch (error) {

@@ -21,7 +21,7 @@ export class Table {
   floor: Floor;
 
   @ManyToOne(() => Waiter, waiter => waiter.assignedTables, { nullable: true, eager: true })
-  assignedWaiter: Waiter;
+  assignedWaiter: Waiter | null;
 
   @OneToMany(() => Order, order => order.table)
   orders: Order[];

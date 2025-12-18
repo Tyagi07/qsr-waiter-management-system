@@ -14,8 +14,14 @@ import { MenuItem } from './database/entities/menu-item.entity';
 import { Order, OrderItem } from './database/entities/order.entity';
 import { QRToken } from './database/entities/qr-token.entity';
 
-// Modules (abhi empty honge, baad mein add karenge)
-// import { AuthModule } from './modules/auth/auth.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { WaiterModule } from './modules/waiter/waiter.module';
+import { FloorModule } from './modules/floor/floor.module';
+import { TableModule } from './modules/table/table.module';
+import { MenuModule } from './modules/menu/menu.module';
+import { OrderModule } from './modules/order/order.module';
+
+import { JwtStrategy } from './common/strategies/jwt.strategy';
 
 @Module({
   imports: [
@@ -36,6 +42,7 @@ import { QRToken } from './database/entities/qr-token.entity';
         entities: [Waiter, Floor, Table, MenuCategory, MenuItem, Order, OrderItem, QRToken],
         synchronize: false,
         logging: configService.get('NODE_ENV') === 'development',
+        migrationsRun: false,
       }),
     }),
     JwtModule.registerAsync({
@@ -47,9 +54,14 @@ import { QRToken } from './database/entities/qr-token.entity';
       }),
     }),
     PassportModule.register({ defaultStrategy: 'jwt' }),
-    // Modules will be imported here
+    AuthModule,
+    WaiterModule,
+    FloorModule,
+    TableModule,
+    MenuModule,
+    OrderModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, JwtStrategy],
 })
 export class AppModule {}
